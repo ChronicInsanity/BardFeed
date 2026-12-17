@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ee3322">
+<title>Which Faction Should You Join Before The Trial Of Robin Hood? | BardFeed</title>
+<meta name="description" content="Seven factions, one trial, no idea where to stand? Take the quiz and find out where to go and who to find first.">
+<meta property="og:title" content="Which Faction Should You Join Before The Trial Of Robin Hood?">
+<meta property="og:description" content="Take the BardFeed quiz and find your faction.">
+<style>
+  :root{
+    --red:#ee3322; --ink:#111; --muted:#6d6d6d; --line:#e6e6e6;
+    --soft:#f5f5f5; --hl:#ffe14d; --pink:#ffe9e6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink);
+    background:#fff; line-height:1.4; -webkit-font-smoothing:antialiased;
+    padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right);
+    min-height:100vh; min-height:100dvh;
+  }
+  button,a{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
+  button{font:inherit; color:inherit}
+
+  /* ---------- header ---------- */
+  .top{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 16px; padding-top:calc(12px + env(safe-area-inset-top));
+    border-bottom:1px solid var(--line); background:#fff;
+  }
+  .logo{font-weight:900; font-size:30px; letter-spacing:-.05em; color:var(--red); line-height:1}
+  .top nav{display:flex; gap:16px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em}
+  .top nav span:nth-child(3){display:none}
+  @media (min-width:420px){.top nav span:nth-child(3){display:inline}}
+  .stripes{display:flex; height:7px}
+  .stripes span{flex:1}
+
+  main{max-width:700px; margin:0 auto; padding:20px 16px calc(56px + env(safe-area-inset-bottom))}
+
+  /* ---------- intro ---------- */
+  .tag{
+    display:inline-block; background:var(--red); color:#fff; font-weight:900;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase; padding:4px 9px; border-radius:3px;
+  }
+  h1{
+    font-size:clamp(30px,8vw,48px); line-height:1.03; margin:12px 0 14px;
+    font-weight:900; letter-spacing:-.03em;
+  }
+  h1 .hl{background:linear-gradient(transparent 58%, var(--hl) 58%)}
+  .byline{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-bottom:16px}
+  .byline b{color:var(--ink); font-size:14px}
+  .avatar{
+    width:40px; height:40px; border-radius:50%; background:var(--ink); color:#fff;
+    display:grid; place-items:center; font-weight:900; font-size:14px; flex:none;
+  }
+  .tiles{display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin:0 0 18px}
+  .tile{padding:14px 12px; min-height:78px; display:flex; flex-direction:column; justify-content:flex-end; border-radius:4px}
+  .tile:last-child{grid-column:span 2}
+  .tile b{font-size:16px; font-weight:900; text-transform:uppercase; letter-spacing:.02em; line-height:1.1}
+  .tile small{font-size:12px; font-weight:700; opacity:.9; margin-top:3px}
+  @media (min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}}
+  .lede{font-size:19px; font-weight:600; margin:0 0 18px; line-height:1.35}
+  .note{color:var(--muted); font-size:13px; margin:12px 0 0}
+
+  .btn{
+    display:inline-block; background:var(--red); color:#fff; border:0; border-radius:4px;
+    font-weight:900; font-size:18px; text-transform:uppercase; letter-spacing:.05em;
+    padding:16px 28px; min-height:54px; cursor:pointer; text-align:center;
+  }
+  .btn:active{background:#c5281a}
+  .btn.ghost{background:#fff; color:var(--ink); border:3px solid var(--ink); padding:13px 25px}
+  .btn.ghost:active{background:var(--ink); color:#fff}
+  .btn.block{width:100%}
+  @media (hover:hover){
+    .btn:hover{background:#c5281a}
+    .btn.ghost:hover{background:var(--ink); color:#fff}
+  }
+
+  /* ---------- lists ---------- */
+  h2{
+    font-size:20px; font-weight:900; text-transform:uppercase; letter-spacing:.04em;
+    margin:34px 0 4px; padding-bottom:8px; border-bottom:4px solid var(--ink);
+  }
+  .trend{list-style:none; margin:0; padding:0}
+  .trend li{display:flex; gap:14px; align-items:center; padding:14px 0; border-bottom:1px solid var(--line)}
+  .trend .n{font-size:32px; font-weight:900; color:var(--red); width:34px; text-align:center; flex:none; line-height:1}
+  .trend .t{font-weight:800; font-size:17px; line-height:1.2}
+  .trend .c{display:block; font-size:12px; color:var(--muted); font-weight:600; margin-top:3px; text-transform:uppercase; letter-spacing:.05em}
+
+  /* ---------- quiz ---------- */
+  #quiz{scroll-margin-top:12px}
+  .progress{height:10px; background:var(--soft); border-radius:99px; overflow:hidden; margin-bottom:14px}
+  .progress > div{height:100%; width:0; background:var(--red); transition:width .3s}
+  .qhead{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+  .qnum{
+    background:var(--ink); color:#fff; font-weight:900; font-size:13px;
+    letter-spacing:.1em; text-transform:uppercase; padding:5px 10px; border-radius:3px;
+  }
+  .qof{font-size:13px; font-weight:700; color:var(--muted)}
+  .question{font-size:clamp(25px,6.4vw,34px); font-weight:900; line-height:1.1; letter-spacing:-.02em; margin:0 0 18px}
+  .answers{display:grid; gap:10px}
+  .answer{
+    display:flex; align-items:center; gap:14px; width:100%; min-height:62px; text-align:left;
+    background:var(--soft); border:3px solid var(--soft); border-radius:6px;
+    padding:12px 14px; font-size:17px; font-weight:700; cursor:pointer; line-height:1.25;
+  }
+  .answer .ltr{
+    flex:none; width:32px; height:32px; border-radius:50%; background:var(--ink); color:#fff;
+    display:grid; place-items:center; font-weight:900; font-size:14px;
+  }
+  @media (hover:hover){.answer:hover{border-color:var(--red); background:#fff}}
+  .answer:focus-visible{outline:none; border-color:var(--red)}
+  .answer.picked{border-color:var(--red); background:var(--pink)}
+  .answer.picked .ltr{background:var(--red)}
+
+  /* ---------- result ---------- */
+  .got{font-weight:900; text-transform:uppercase; letter-spacing:.14em; font-size:13px; margin-bottom:8px}
+  .banner{padding:32px 18px 28px; border-radius:6px; text-align:left}
+  .banner .rname{font-size:clamp(38px,11vw,64px); line-height:.95; font-weight:900; text-transform:uppercase; letter-spacing:-.03em; margin:0 0 10px}
+  .banner .rtag{font-size:19px; font-weight:700; line-height:1.25}
+
+  .pack{margin:12px 0; border:3px solid var(--ink); border-radius:6px; overflow:hidden}
+  .pack-title{background:var(--ink); color:#fff; font-weight:900; font-size:13px; text-transform:uppercase; letter-spacing:.12em; padding:8px 14px}
+  .pack-row{display:grid; grid-template-columns:104px 1fr; gap:10px; padding:12px 14px; border-top:1px solid var(--line); align-items:center}
+  .pack-row:first-of-type{border-top:0}
+  .pack-row > span:first-child{font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+  .pack-row > span:last-child{font-size:18px; font-weight:800; line-height:1.2}
+  .swatch{display:inline-block; width:18px; height:18px; border-radius:50%; vertical-align:-3px; margin-right:7px; border:2px solid rgba(0,0,0,.25)}
+
+  .rdesc{font-size:18px; line-height:1.45; margin:18px 0}
+  .quote{
+    border-left:6px solid var(--red); background:var(--soft); padding:14px 16px; margin:0 0 16px;
+    font-size:19px; font-weight:800; line-height:1.25;
+  }
+  .quote small{display:block; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
+  .chips{display:grid; gap:8px; margin-bottom:6px}
+  .chip{background:var(--soft); border-radius:6px; padding:10px 14px; font-size:16px; font-weight:700}
+  .chip small{display:block; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  .runner{font-size:17px; margin:18px 0 0; padding:14px 16px; border:2px dashed var(--ink); border-radius:6px}
+
+  .bars{display:grid; gap:12px; margin-top:14px}
+  .bar-row{display:grid; grid-template-columns:1fr 44px; grid-template-areas:"label pct" "track track"; gap:4px 10px; font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:.03em}
+  .bar-row .l{grid-area:label}
+  .bar-row .p{grid-area:pct; text-align:right; color:var(--muted)}
+  .bar-track{grid-area:track; height:14px; background:var(--soft); border-radius:99px; overflow:hidden}
+  .bar-fill{height:100%; width:0; border-radius:99px; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+
+  .react{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:22px 0 12px}
+  .react button{
+    background:#fff; border:2px solid var(--ink); border-radius:6px; padding:10px 4px;
+    font-weight:900; font-size:14px; letter-spacing:.06em; cursor:pointer; line-height:1.2;
+  }
+  .react button span{display:block; font-size:12px; color:var(--muted); font-weight:700; margin-top:2px}
+  .react button.on{background:var(--hl)}
+  .actions{display:grid; gap:10px; margin-top:6px}
+  @media (min-width:560px){.actions{grid-template-columns:1fr 1fr}}
+  .copied{min-height:20px}
+  .hidden{display:none}
+  footer{border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:12px; padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo">BardFeed</div>
+  <nav><span>Quizzes</span><span>Trending</span><span>Rumours</span></nav>
+</header>
+<div class="stripes" id="stripes" aria-hidden="true"></div>
+
+<main>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <span class="tag">Quizzes</span>
+    <h1>Which Faction Should You Join Before The Trial Of Robin Hood? <span class="hl">(Be Honest, We'll Know)</span></h1>
+    <div class="byline">
+      <div class="avatar">BF</div>
+      <div><b>BardFeed Staff</b><br>Posted 2 days ago &middot; 1.2M shares</div>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <p class="lede">Seven factions and no idea where to start? Answer 8 questions and we'll tell you where to go, what colour to look for and who to find first.</p>
+    <button class="btn block" id="startBtn" type="button">Take The Quiz</button>
+    <p class="note">Takes about a minute. Results may start arguments.</p>
+
+    <h2>Trending On BardFeed</h2>
+    <ol class="trend" id="trendIntro"></ol>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden" aria-live="polite">
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <div class="qhead"><span class="qnum" id="qnum"></span><span class="qof" id="qof"></span></div>
+    <h2 class="question" id="qtext" style="border:0;padding:0;text-transform:none;letter-spacing:-.02em"></h2>
+    <div class="answers" id="answers"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="got">You got:</div>
+    <div class="banner" id="rBanner">
+      <div class="rname" id="rName"></div>
+      <div class="rtag" id="rTag"></div>
+    </div>
+
+    <div class="pack">
+      <div class="pack-title">Your Starter Pack</div>
+      <div class="pack-row"><span>Head to</span><span id="rLoc"></span></div>
+      <div class="pack-row"><span>Look for</span><span id="rColour"></span></div>
+      <div class="pack-row"><span>Find</span><span id="rFind"></span></div>
+    </div>
+
+    <p class="rdesc" id="rDesc"></p>
+
+    <div class="quote"><small>On Robin Hood</small><span id="rRobin"></span></div>
+
+    <div class="chips">
+      <div class="chip"><small>You'll probably get on with</small><span id="rAllies"></span></div>
+      <div class="chip"><small>Watch your back around</small><span id="rRivals"></span></div>
+    </div>
+
+    <p class="runner" id="rRunner"></p>
+
+    <h2>How You Scored</h2>
+    <div class="bars" id="bars"></div>
+
+    <div class="react" id="react"></div>
+
+    <div class="actions">
+      <button class="btn" id="shareBtn" type="button">Share My Result</button>
+      <button class="btn ghost" id="retakeBtn" type="button">Take It Again</button>
+    </div>
+    <p class="note copied" id="shareNote"></p>
+
+    <h2>More From BardFeed</h2>
+    <ol class="trend" id="trendResult"></ol>
+  </section>
+
+</main>
+
+<footer>&copy; BardFeed, Inc. &middot; All rumours reserved</footer>
+
+<script>
+/* =====================================================================
+   EDIT ME
+   Faction details, questions and the fake headlines all live below.
+   Keep the one-letter ids (h, r, m, f, y, g, e) matching the question scores.
+   ===================================================================== */
+
+const FACTIONS = {
+  h: { name:"History", color:"#1e78e0", ink:"#fff", colourName:"Blue",
+       loc:"The Crime Gallery", find:"Mary Shelley",
+       tagline:"You have receipts. You always have receipts.",
+       desc:"You want to know who said what, when, and who else was in the room. You like primary sources, eyewitness accounts and a decent filing system. When someone says \"everyone knows that\", you ask who \"everyone\" is. People find this exhausting. You will not stop.",
+       robin:"Robin Hood was a real man. Please see attached.",
+       allies:"Religion", rivals:"Mythology and Folklore" },
+
+  y: { name:"Mythology", color:"#d62828", ink:"#fff", colourName:"Red",
+       loc:"The 1800 Cell Block", find:"Queen Guinevere",
+       tagline:"Go big or go home.",
+       desc:"Small stories bore you. You want kings, swords and legacies, the kind of tale people are still telling in a thousand years. You're ambitious, a bit grand and very good at making a favour sound like an honour. Deep down, you think everyone else will end up joining you.",
+       robin:"Robin Hood is a myth. A big one. He just needs a bit of guidance.",
+       allies:"Folklore and Fae", rivals:"History" },
+
+  m: { name:"Misremembered", color:"#3b3fa3", ink:"#fff", colourName:"Indigo",
+       loc:"The 1833 Cell Block", find:"Guy Fawkes",
+       tagline:"Remember us properly this time.",
+       desc:"People have been telling your story wrong for years and you have a lot to say about it. You know how to attach yourself to a bigger story to survive. What you really want is for one person to tell you what you mean to them. Just one. Is that so much to ask?",
+       robin:"Robin Hood was a real man. He's just been remembered wrong, which you know plenty about.",
+       allies:"Haunted", rivals:"Mythology and Religion" },
+
+  r: { name:"Religion", color:"#9b4fd1", ink:"#fff", colourName:"Violet",
+       loc:"The Women's Cells", find:"Dr Samuel Jacob Hayyim Falk",
+       tagline:"Somebody has to ask the big questions.",
+       desc:"You think a story only matters if it means something. People confess things to you at parties without knowing why. You have strong principles and an even stronger feeling that everyone else should hear them. You'd like to keep Robin Hood on a short leash, for his own good.",
+       robin:"Robin Hood was a man, and a principled one. Let's hold on to him.",
+       allies:"History", rivals:"Fae and Haunted" },
+
+  f: { name:"Folklore", color:"#2f9e44", ink:"#fff", colourName:"Green",
+       loc:"Transportation", find:"The Well Woman",
+       tagline:"Told by the people, for the people.",
+       desc:"You're the loudest voice at the bonfire and the first to say \"that's not how I heard it\". You'd take a good story over a good source any day. Yours get passed around, embellished and passed around again, and you love every minute. People keep trying to tidy you up. Good luck to them.",
+       robin:"Robin Hood is a myth. The people made him and the people can keep him.",
+       allies:"Fae", rivals:"Mythology and Religion" },
+
+  e: { name:"Fae", color:"#f2c200", ink:"#111", colourName:"Yellow",
+       loc:"Narrowmarsh", find:"Puck",
+       tagline:"Read the contract. Then read it again.",
+       desc:"You like a bargain, a bit of mischief and a well-timed pause before someone says \"I agree\". Names matter to you, and so do promises, especially other people's. You don't mind how the trial ends as long as it's chaos and somebody else pays.",
+       robin:"Robin Hood? Honestly, whatever happens, so long as it's messy.",
+       allies:"Folklore", rivals:"Religion" },
+
+  g: { name:"Haunted", color:"#f08c00", ink:"#111", colourName:"Orange",
+       loc:"The Debtors Cells", find:"Victor Frankenstein",
+       tagline:"Let this be a lesson.",
+       desc:"You believe in justice, the kind that turns up after you're dead. You can make a cautionary tale out of anything and you've given more than one lost soul something to do with their afterlife. You carry the past around like a chain and you're very good at making sure other people feel the weight too.",
+       robin:"Robin Hood is a myth. A good scare keeps people honest.",
+       allies:"Misremembered", rivals:"History" }
+};
+
+/* Order the factions appear in on the intro tiles */
+const ORDER = ["h","y","m","r","f","e","g"];
+
+/* Each answer: text, and a score map. Primary = 2 points, secondary = 1.
+   h History, r Religion, m Misremembered, f Folklore, y Mythology, g Haunted, e Fae */
+const QUESTIONS = [
+  { q:"A friend tells you a wild story about last night. Your first instinct?",
+    a:[ {t:"Ask who saw it and whether anyone wrote it down", s:{h:2,r:1}},
+        {t:"Make it better in the retelling", s:{f:2,e:1}},
+        {t:"Nod slowly. There's a lesson in there somewhere", s:{r:2,y:1}},
+        {t:"Honestly, I'm just glad someone is talking about me", s:{m:2,g:1}} ] },
+
+  { q:"Robin Hood: man or legend?",
+    a:[ {t:"A real man. Show me the evidence", s:{h:2,r:1}},
+        {t:"A real man whose story has been twisted out of shape", s:{m:2,h:1}},
+        {t:"A legend, told by ordinary people for centuries", s:{f:2,y:1}},
+        {t:"Who cares? I'm here for the chaos", s:{e:2,f:1}} ] },
+
+  { q:"Which role would you most like in a big story?",
+    a:[ {t:"The hero whose deeds echo for generations", s:{y:2,r:1}},
+        {t:"The trickster who gets everyone to sign the contract", s:{e:2,f:1}},
+        {t:"The ghost who never lets anyone forget what they did", s:{g:2,m:1}},
+        {t:"The one who keeps the faith when everyone else loses theirs", s:{r:2,y:1}} ] },
+
+  { q:"Your friends would describe you as…",
+    a:[ {t:"Thorough. You've definitely read the terms and conditions", s:{h:2,r:1}},
+        {t:"Unpredictable. Nobody knows what you'll do next", s:{f:2,e:1}},
+        {t:"Haunted by past decisions. Honestly, yeah", s:{g:2,m:1}},
+        {t:"Overlooked, right up until you aren't", s:{m:2,g:1}} ] },
+
+  { q:"A stranger says they know your name. How do you feel?",
+    a:[ {t:"Powerful. Being known is everything", s:{m:2,y:1}},
+        {t:"Careful. Names have power and I'm not handing mine over", s:{e:2,g:1}},
+        {t:"Suspicious. Can I see some ID?", s:{h:2,r:1}},
+        {t:"Delighted. New friend, new story", s:{f:2,y:1}} ] },
+
+  { q:"Where would you most like to wander at midnight?",
+    a:[ {t:"A candlelit chapel, long after the service", s:{r:2,g:1}},
+        {t:"A misty moor where something is definitely watching", s:{g:2,e:1}},
+        {t:"A great hall with a round table and a very big sword", s:{y:2,f:1}},
+        {t:"A village green with a bonfire and a crowd", s:{f:2,m:1}} ] },
+
+  { q:"Someone has done something terrible. What happens next?",
+    a:[ {t:"A fair hearing, with witnesses and evidence", s:{h:2,r:1}},
+        {t:"They get what they deserve, in this life or the next", s:{g:2,r:1}},
+        {t:"They gave their word, so now they have to keep it", s:{e:2,h:1}},
+        {t:"We turn it into a story so nobody forgets", s:{y:2,f:1}} ] },
+
+  { q:"Last one. What do you want from tonight?",
+    a:[ {t:"An answer to one of the big questions", s:{r:2,h:1}},
+        {t:"To be part of something people will remember for generations", s:{y:2,f:1}},
+        {t:"To give someone a purpose, or a good scare", s:{g:2,r:1}},
+        {t:"To cause a little confusion and see who profits", s:{e:2,m:1}} ] }
+];
+
+/* Fake headlines for the "Trending" lists. Not clickable. */
+const TRENDING = [
+  ["17 Signs You Were Definitely Misremembered", "Quizzes"],
+  ["We Asked 10 Ghosts What They'd Change About Their Death", "Haunted"],
+  ["Fae Terms And Conditions: Did You Actually Read Them?", "Warnings"],
+  ["Real Or Folklore? Fact-Check Your Favourite Legends", "History"],
+  ["12 Heroes Who Absolutely Did Not Deserve That Epic Poem", "Mythology"]
+];
+
+const REACTIONS = [["LOL",212],["WIN",148],["OMG",97],["NOPE",31]];
+
+/* ===================== END OF EDIT ZONE ===================== */
+
+const $ = id => document.getElementById(id);
+let idx = 0, scores = {}, lastResult = null;
+
+function show(id){
+  ["intro","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function reset(){
+  idx = 0;
+  scores = {};
+  Object.keys(FACTIONS).forEach(k => scores[k] = 0);
+}
+
+function buildStatic(){
+  ORDER.forEach(k => {
+    const f = FACTIONS[k];
+    const sp = document.createElement("span");
+    sp.style.background = f.color;
+    $("stripes").appendChild(sp);
+
+    const t = document.createElement("div");
+    t.className = "tile";
+    t.style.background = f.color;
+    t.style.color = f.ink;
+    const b = document.createElement("b");  b.textContent = f.name;
+    const s = document.createElement("small"); s.textContent = f.loc;
+    t.append(b, s);
+    $("tiles").appendChild(t);
+  });
+  ["trendIntro","trendResult"].forEach(id => {
+    TRENDING.forEach((item, i) => {
+      const li = document.createElement("li");
+      const n = document.createElement("div"); n.className = "n"; n.textContent = i + 1;
+      const wrap = document.createElement("div");
+      const t = document.createElement("div"); t.className = "t"; t.textContent = item[0];
+      const c = document.createElement("span"); c.className = "c"; c.textContent = item[1];
+      t.appendChild(c);
+      wrap.appendChild(t);
+      li.append(n, wrap);
+      $(id).appendChild(li);
+    });
+  });
+}
+
+function buildReactions(){
+  const box = $("react");
+  box.innerHTML = "";
+  REACTIONS.forEach(([label, count]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    let on = false;
+    const render = () => { b.innerHTML = label + "<span>" + (count + (on ? 1 : 0)) + "</span>"; b.classList.toggle("on", on); };
+    b.addEventListener("click", () => { on = !on; render(); });
+    render();
+    box.appendChild(b);
+  });
+}
+
+function renderQuestion(){
+  const item = QUESTIONS[idx];
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qnum").textContent = "Question " + (idx + 1);
+  $("qof").textContent = "of " + QUESTIONS.length;
+  $("qtext").textContent = item.q;
+  if (idx > 0) $("quiz").scrollIntoView({behavior:"smooth", block:"start"});
+  const box = $("answers");
+  box.innerHTML = "";
+  item.a.forEach((ans, i) => {
+    const b = document.createElement("button");
+    b.className = "answer";
+    b.type = "button";
+    const l = document.createElement("span"); l.className = "ltr"; l.textContent = "ABCD"[i];
+    const tx = document.createElement("span"); tx.textContent = ans.t;
+    b.append(l, tx);
+    b.addEventListener("click", () => pick(b, ans));
+    box.appendChild(b);
+  });
+}
+
+function pick(btn, ans){
+  btn.classList.add("picked");
+  document.querySelectorAll(".answer").forEach(x => x.disabled = true);
+  Object.entries(ans.s).forEach(([k,v]) => scores[k] += v);
+  setTimeout(() => {
+    idx++;
+    if (idx < QUESTIONS.length) renderQuestion(); else finish();
+  }, 260);
+}
+
+function finish(){
+  const ranked = Object.keys(scores)
+    .map(k => ({k, score:scores[k], r:Math.random()}))
+    .sort((a,b) => b.score - a.score || a.r - b.r);
+  const top = ranked[0], second = ranked[1];
+  const f = FACTIONS[top.k];
+  lastResult = {top:top.k, second:second.k};
+
+  const banner = $("rBanner");
+  banner.style.background = f.color;
+  banner.style.color = f.ink;
+  $("rName").textContent = f.name;
+  $("rTag").textContent = f.tagline;
+  $("rLoc").textContent = f.loc;
+  $("rFind").textContent = f.find;
+  const col = $("rColour");
+  col.innerHTML = "";
+  const sw = document.createElement("span");
+  sw.className = "swatch";
+  sw.style.background = f.color;
+  col.append(sw, f.colourName + " costumes");
+  $("rDesc").textContent = f.desc;
+  $("rRobin").textContent = f.robin;
+  $("rAllies").textContent = f.allies;
+  $("rRivals").textContent = f.rivals;
+
+  const s2 = FACTIONS[second.k];
+  $("rRunner").textContent = "Not feeling it? Your runner-up is " + s2.name + ". Head to " + s2.loc + " and look for " + s2.colourName.toLowerCase() + " costumes.";
+
+  const total = ranked.reduce((n,x) => n + x.score, 0) || 1;
+  const topPct = Math.round(top.score / total * 100) || 1;
+  const bars = $("bars");
+  bars.innerHTML = "";
+  ranked.forEach(x => {
+    const fx = FACTIONS[x.k];
+    const pct = Math.round(x.score / total * 100);
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    const l = document.createElement("span"); l.className = "l"; l.textContent = fx.name;
+    const p = document.createElement("span"); p.className = "p"; p.textContent = pct + "%";
+    const tr = document.createElement("div"); tr.className = "bar-track";
+    const fill = document.createElement("div"); fill.className = "bar-fill"; fill.style.background = fx.color;
+    tr.appendChild(fill);
+    row.append(l, p, tr);
+    bars.appendChild(row);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      fill.style.width = Math.max(pct / topPct * 100, 2) + "%";
+    }));
+  });
+
+  buildReactions();
+  $("bar").style.width = "100%";
+  $("shareNote").textContent = "";
+  show("result");
+}
+
+async function share(){
+  const f = FACTIONS[lastResult.top];
+  const text = "I got " + f.name + " on BardFeed. Which faction are you?";
+  const url = location.href.split("#")[0];
+  try{
+    if (navigator.share){
+      await navigator.share({title:"Which Faction Are You? | BardFeed", text, url});
+      return;
+    }
+    await navigator.clipboard.writeText(text + " " + url);
+    $("shareNote").textContent = "Copied to your clipboard.";
+  }catch(e){
+    $("shareNote").textContent = text + " " + url;
+  }
+}
+
+$("startBtn").addEventListener("click", () => { reset(); renderQuestion(); show("quiz"); });
+$("retakeBtn").addEventListener("click", () => { reset(); renderQuestion(); show("quiz"); });
+$("shareBtn").addEventListener("click", share);
+buildStatic();
+reset();
+</script>
+</body>
+</html>
