@@ -27,14 +27,22 @@
 
   /* ---------- header ---------- */
   .top{
-    display:flex; align-items:center; justify-content:space-between;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
     padding:12px 16px; padding-top:calc(12px + env(safe-area-inset-top));
     border-bottom:1px solid var(--line); background:#fff;
   }
   .logo{font-weight:900; font-size:30px; letter-spacing:-.05em; color:var(--red); line-height:1}
-  .top nav{display:flex; gap:16px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em}
-  .top nav span:nth-child(3){display:none}
-  @media (min-width:420px){.top nav span:nth-child(3){display:inline}}
+  .top nav{display:flex; align-items:center; gap:14px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em}
+  .top nav span:nth-child(2){display:none}
+  @media (min-width:460px){.top nav span:nth-child(2){display:inline}}
+  .nav-cta{
+    background:var(--red); color:#fff; text-decoration:none;
+    padding:7px 12px; border-radius:99px; font-weight:900;
+    font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .nav-cta:active{background:#c5281a}
+  @media (hover:hover){.nav-cta:hover{background:#c5281a}}
   .stripes{display:flex; height:7px}
   .stripes span{flex:1}
 
@@ -68,15 +76,50 @@
   .btn{
     display:inline-block; background:var(--red); color:#fff; border:0; border-radius:4px;
     font-weight:900; font-size:18px; text-transform:uppercase; letter-spacing:.05em;
-    padding:16px 28px; min-height:54px; cursor:pointer; text-align:center;
+    padding:16px 28px; min-height:54px; cursor:pointer; text-align:center; text-decoration:none;
   }
   .btn:active{background:#c5281a}
   .btn.ghost{background:#fff; color:var(--ink); border:3px solid var(--ink); padding:13px 25px}
   .btn.ghost:active{background:var(--ink); color:#fff}
+  .btn.dark{background:var(--ink); color:#fff}
+  .btn.dark:active{background:#2d2d2d}
   .btn.block{width:100%}
   @media (hover:hover){
     .btn:hover{background:#c5281a}
     .btn.ghost:hover{background:var(--ink); color:#fff}
+    .btn.dark:hover{background:#2d2d2d}
+  }
+
+  /* ---------- ticket promo card ---------- */
+  .ticket-card{
+    display:flex; flex-direction:column; gap:12px;
+    margin:26px 0 0; padding:18px 18px 20px;
+    background:var(--hl); border:3px solid var(--ink); border-radius:6px;
+    box-shadow:5px 5px 0 var(--ink);
+  }
+  .ticket-card .tc-kicker{
+    display:inline-block; align-self:flex-start;
+    background:var(--ink); color:var(--hl); font-weight:900; font-size:11px;
+    letter-spacing:.12em; text-transform:uppercase; padding:3px 8px; border-radius:3px;
+  }
+  .ticket-card .tc-head{
+    font-size:clamp(20px,5vw,24px); font-weight:900; line-height:1.12;
+    letter-spacing:-.02em; margin:0;
+  }
+  .ticket-card .tc-sub{
+    font-size:15px; font-weight:600; margin:0; line-height:1.35;
+  }
+  .ticket-card .tc-btn{
+    display:inline-block; align-self:flex-start;
+    background:var(--ink); color:#fff; text-decoration:none;
+    font-weight:900; font-size:15px; text-transform:uppercase; letter-spacing:.06em;
+    padding:12px 20px; border-radius:4px;
+  }
+  .ticket-card .tc-btn:active{background:var(--red)}
+  @media (hover:hover){.ticket-card .tc-btn:hover{background:var(--red)}}
+  @media (min-width:560px){
+    .ticket-card{flex-direction:row; align-items:center; justify-content:space-between; gap:18px}
+    .ticket-card .tc-btn{align-self:center; flex:none; white-space:nowrap}
   }
 
   /* ---------- lists ---------- */
@@ -160,6 +203,8 @@
   .copied{min-height:20px}
   .hidden{display:none}
   footer{border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:12px; padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+  footer a{color:var(--red); font-weight:800; text-decoration:none}
+  footer a:hover{text-decoration:underline}
   @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important}}
 </style>
 </head>
@@ -167,7 +212,11 @@
 
 <header class="top">
   <div class="logo">BardFeed</div>
-  <nav><span>Quizzes</span><span>Trending</span><span>Rumours</span></nav>
+  <nav>
+    <span>Quizzes</span>
+    <span>Trending</span>
+    <a class="nav-cta" href="https://www.universe.com/events/folklore-the-trials-of-robin-hood-tickets-KW0V65" target="_blank" rel="noopener noreferrer">Get Tickets</a>
+  </nav>
 </header>
 <div class="stripes" id="stripes" aria-hidden="true"></div>
 
@@ -187,6 +236,15 @@
     <p class="lede">Seven factions and no idea where to start? Answer 8 questions and we'll tell you where to go, what colour to look for and who to find first.</p>
     <button class="btn block" id="startBtn" type="button">Take The Quiz</button>
     <p class="note">Takes about a minute. Results may start arguments.</p>
+
+    <aside class="ticket-card" aria-label="Show tickets">
+      <div>
+        <span class="tc-kicker">Don't Have A Ticket Yet?</span>
+        <p class="tc-head">Folklore: The Trials Of Robin Hood</p>
+        <p class="tc-sub">The trial can't start without you. Grab your seat now!</p>
+      </div>
+      <a class="tc-btn" href="https://www.universe.com/events/folklore-the-trials-of-robin-hood-tickets-KW0V65" target="_blank" rel="noopener noreferrer">Buy Tickets &rarr;</a>
+    </aside>
 
     <h2>Trending On BardFeed</h2>
     <ol class="trend" id="trendIntro"></ol>
@@ -237,13 +295,22 @@
     </div>
     <p class="note copied" id="shareNote"></p>
 
+    <aside class="ticket-card" aria-label="Show tickets">
+      <div>
+        <span class="tc-kicker">Your Faction Needs You</span>
+        <p class="tc-head">See The Trial Live</p>
+        <p class="tc-sub">You've got your starter pack, now actually turn up. Grab your tickets for Folklore: The Trials of Robin Hood.</p>
+      </div>
+      <a class="tc-btn" href="https://www.universe.com/events/folklore-the-trials-of-robin-hood-tickets-KW0V65" target="_blank" rel="noopener noreferrer">Buy Tickets &rarr;</a>
+    </aside>
+
     <h2>More From BardFeed</h2>
     <ol class="trend" id="trendResult"></ol>
   </section>
 
 </main>
 
-<footer>&copy; BardFeed, Inc. &middot; All rumours reserved</footer>
+<footer>&copy; BardFeed, Inc. &middot; All rumours reserved &middot; <a href="https://www.universe.com/events/folklore-the-trials-of-robin-hood-tickets-KW0V65" target="_blank" rel="noopener noreferrer">Buy Tickets</a></footer>
 
 <script>
 /* =====================================================================
@@ -541,3 +608,4 @@ reset();
 </script>
 </body>
 </html>
+```[cite: 1]
